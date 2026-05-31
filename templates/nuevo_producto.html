@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Nuevo producto</h2>
+
+<form method="POST">
+    <label>Nombre</label>
+    <input type="text" name="nombre" required>
+
+    <label>Categoría</label>
+    <input type="text" name="categoria" required>
+
+    <label>Proveedor</label>
+    <input type="text" name="proveedor">
+
+    <label>Stock</label>
+    <input type="number" name="stock" required>
+
+    <label>Stock mínimo</label>
+    <input type="number" name="stock_minimo" required>
+
+    <label>Precio</label>
+    <input type="number" name="precio" step="0.01" required>
+
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

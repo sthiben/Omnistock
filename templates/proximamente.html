@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero coming-hero">
+    <p class="eyebrow">Módulo en construcción</p>
+    <h2>Próximamente</h2>
+    <p>Sincronización de inventario para vendedores que operan entre MercadoLibre, WhatsApp Business, redes sociales y tienda física.</p>
+</section>
+
+<section class="sync-panel">
+    <h3>
+        <span class="sync-icon">▱</span>
+        Sincronización Multicanal
+    </h3>
+
+    <div class="channel-grid">
+        <div class="channel-item">
+            <strong>MercadoLibre</strong>
+            <span class="status connected">conectado</span>
+        </div>
+        <div class="channel-item">
+            <strong>WhatsApp Business</strong>
+            <span class="status pending">pendiente</span>
+        </div>
+        <div class="channel-item">
+            <strong>Instagram</strong>
+            <span class="status pending">pendiente</span>
+        </div>
+        <div class="channel-item">
+            <strong>Tienda Física</strong>
+            <span class="status pending">pendiente</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

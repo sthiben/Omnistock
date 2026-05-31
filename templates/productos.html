@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Productos</h2>
+
+<a class="button" href="{{ url_for('nuevo_producto') }}">Nuevo producto</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Proveedor</th>
+            <th>Stock</th>
+            <th>Stock mínimo</th>
+            <th>Precio</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in productos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria }}</td>
+            <td>{{ p.proveedor }}</td>
+            <td>{{ p.stock }}</td>
+            <td>{{ p.stock_minimo }}</td>
+            <td>${{ "{:,.0f}".format(p.precio) }}</td>
+            <td><a href="{{ url_for('eliminar_producto', producto_id=p.id) }}">Eliminar</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

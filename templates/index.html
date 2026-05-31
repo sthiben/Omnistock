@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h2>Monitorea tu inventario en tiempo real</h2>
+    <p>Sincroniza tus canales de venta, movimientos y generar datos para análisis en AWS.</p>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h3>Total productos</h3>
+        <p>{{ total_productos }}</p>
+    </div>
+    <div class="card">
+        <h3>Bajo stock</h3>
+        <p>{{ bajo_stock }}</p>
+    </div>
+    <div class="card">
+        <h3>Valor inventario</h3>
+        <p>${{ "{:,.0f}".format(valor_total) }}</p>
+    </div>
+    <div class="card">
+        <h3>Movimientos</h3>
+        <p>{{ movimientos }}</p>
+    </div>
+</section>
+{% endblock %}

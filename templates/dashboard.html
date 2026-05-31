@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Dashboard analítico</h2>
+
+<section class="cards">
+    <div class="card">
+        <h3>Valor total del inventario</h3>
+        <p>${{ "{:,.0f}".format(valor_total) }}</p>
+    </div>
+    <div class="card">
+        <h3>Productos con bajo stock</h3>
+        <p>{{ bajo_stock|length }}</p>
+    </div>
+</section>
+
+<h3>Indicadores por categoría</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Categoría</th>
+            <th>Total productos</th>
+            <th>Stock total</th>
+            <th>Valor categoría</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in categorias %}
+        <tr>
+            <td>{{ c.categoria }}</td>
+            <td>{{ c.total_productos }}</td>
+            <td>{{ c.stock_total }}</td>
+            <td>${{ "{:,.0f}".format(c.valor_categoria or 0) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Productos con bajo stock</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Stock</th>
+            <th>Stock mínimo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in bajo_stock %}
+        <tr>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.stock }}</td>
+            <td>{{ p.stock_minimo }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Productos con mayor salida</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Total salidas</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in salidas %}
+        <tr>
+            <td>{{ s.nombre }}</td>
+            <td>{{ s.total_salidas }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
